@@ -1,7 +1,7 @@
 .home{
-    background-color: rebeccapurple;
+    display: flex;
 }
-.title{
-    color: white;
-    font-size: 50px;
+.homeContainer{
+    
+    flex: 6;
 }

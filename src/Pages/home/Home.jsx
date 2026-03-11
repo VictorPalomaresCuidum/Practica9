@@ -1,9 +1,13 @@
 
 import "./home.scss"
+import Sidebar from "../../comp/sidevar/sidevar.jsx"
 const Home = () => {
     return (
         <div className="home">
-            <h1 className="title">Victor Palomares</h1>
+            <Sidebar />
+            <div className="homeContainer">
+                continer
+            </div>
         </div>
     )
 }
