@@ -3,6 +3,8 @@ import Login from "./Pages/login/Login.jsx"
 import List from "./Pages/list/List.jsx"
 import Single from "./Pages/single/Single.jsx"
 import New from "./Pages/new/New.jsx"
+import { userInputs, productInputs } from "./formSource";
+
 import {
 BrowserRouter,
 Routes,
@@ -19,15 +21,14 @@ function App() {
             <Route path="login" element={<Login />} />
             <Route path="users">
               <Route index element={<List />} />
-              <Route path=":usersId" element={<Single />} />
-              <Route path=":New" element={<New />} />
+              <Route path=":usersId" element={<Single imp/>} />
+              <Route path="new" element={<New inputs={userInputs} title="Add New User" />} />
             </Route>
-            <Route path="product">
+            <Route path="products">
               <Route index element={<List />} />
               <Route path=":productId" element={<Single />} />
-              <Route path=":New" element={<New />} />
+              <Route path="new" element={<New inputs={productInputs} title="Add New Product" />} />
             </Route>
-            <Route path="new" element={<New />} />
           </Route>
 
         </Routes>

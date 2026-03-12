@@ -1,0 +1,38 @@
+.table {
+
+
+    .cellWrapper {
+        display: flex;
+        align-items: center;
+    }
+
+    .image {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 10px;
+    }
+
+    .status {
+        padding: 5px;
+        border-radius: 5px;
+        font-size: 12px;
+        font-weight: 500;
+
+    &.Approved {
+        background-color: rgba(0, 128, 0, 0.1);
+        color: green;
+    }
+
+    &.Pending {
+        background-color: rgba(255, 165, 0, 0.1);
+        color: orange;
+    }
+
+    &.Rejected {
+        background-color: rgba(255, 0, 0, 0.1);
+        color: red;
+    }
+}
+}

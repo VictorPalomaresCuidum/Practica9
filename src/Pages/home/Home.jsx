@@ -5,6 +5,8 @@ import Navbar from "../../comp/navbar/navbar.jsx"
 import Widgets from "../../comp/wigets/widgets.jsx"
 import Charts from "../../comp/charts/charts.jsx"
 import Featured from "../../comp/featured/featured.jsx"
+import { Tab } from "@mui/material"
+import Table from "../../comp/table/table.jsx"
 const Home = () => {
     return (
         <div className="home">
@@ -19,11 +21,12 @@ const Home = () => {
                 </div>
                 <div className="chats">
                     <Featured />
-                    <Charts />
+                    <Charts aspect={2 / 1} title="Last 6 Months (Revenue)" />
                 </div>
-                <div className="listContainer">
-                    <div className="listTitle">Latest Transactions</div>
-                    
+                <div className="listContainer-home">
+                    <div className="listTitle-home">Latest Transactions</div>
+                    <Table />
+
                 </div>
             </div>
         </div>
