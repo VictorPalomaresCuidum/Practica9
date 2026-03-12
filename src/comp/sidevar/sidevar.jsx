@@ -21,22 +21,22 @@ const Sidebar = () => {
             <div className="center">
                 <ul>
                     <p className="title-s">MAIN</p>
-                    <li> <span className="icon"><DashboardIcon /></span> <span>Panel</span></li>
+                    <li> <span className="icon-slide"><DashboardIcon /></span> <span>Panel</span></li>
                     <p className="title-s">LISTS</p>
-                    <li> <span className="icon"><PersonIcon /></span> <span>Users</span></li>
-                    <li> <span className="icon"><ProductionQuantityLimitsIcon /></span> <span>Products</span></li>
-                    <li> <span className="icon"><BookmarkBorderIcon /></span> <span>Orders</span></li>
-                    <li> <span className="icon"><DeliveryDiningIcon /></span> <span>Delivery</span></li>
+                    <li> <span className="icon-slide"><PersonIcon /></span> <span>Users</span></li>
+                    <li> <span className="icon-slide"><ProductionQuantityLimitsIcon /></span> <span>Products</span></li>
+                    <li> <span className="icon-slide"><BookmarkBorderIcon /></span> <span>Orders</span></li>
+                    <li> <span className="icon-slide"><DeliveryDiningIcon /></span> <span>Delivery</span></li>
                         <p className="title-s">USEFUL</p>
-                    <li> <span className="icon"><QueryStatsIcon /></span> <span>Stats</span></li>
-                    <li> <span className="icon"><NotificationsIcon /></span> <span>Notifications</span></li>
+                    <li> <span className="icon-slide"><QueryStatsIcon /></span> <span>Stats</span></li>
+                    <li> <span className="icon-slide"><NotificationsIcon /></span> <span>Notifications</span></li>
                     <p className="title-s">SERVICE</p>
-                    <li> <span className="icon"><SettingsSystemDaydreamIcon /></span> <span>System Health</span></li>
-                    <li> <span className="icon"><PsychologyIcon /></span> <span>Logs</span></li>
-                    <li> <span className="icon"><SettingsIcon /></span> <span>Settings</span></li>
+                    <li> <span className="icon-slide"><SettingsSystemDaydreamIcon /></span> <span>System Health</span></li>
+                    <li> <span className="icon-slide"><PsychologyIcon /></span> <span>Logs</span></li>
+                    <li> <span className="icon-slide"><SettingsIcon /></span> <span>Settings</span></li>
                     <p className="title-s">USER</p>
-                    <li> <span className="icon"><AccountCircleIcon /></span> <span>Profile</span></li>
-                    <li> <span className="icon"><ExitToAppIcon /></span> <span>Logout</span></li>
+                    <li> <span className="icon-slide"><AccountCircleIcon /></span> <span>Profile</span></li>
+                    <li> <span className="icon-slide"><ExitToAppIcon /></span> <span>Logout</span></li>
 
                 </ul>
             </div>

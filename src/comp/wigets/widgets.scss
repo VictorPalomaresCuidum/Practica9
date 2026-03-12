@@ -44,9 +44,11 @@
             }
             
         }
-        .icon {
+        .icon-widget {
+                width: 30px;
+                height: 30px;
                 font-size: 14px;
-                margin-left: 5px;
+                padding: 5px;
                 border-radius: 5px;
                 background-color: rgba(0, 128, 0, 0.2);
                 color: green;

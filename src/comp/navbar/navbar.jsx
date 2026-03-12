@@ -14,12 +14,12 @@ const Navbar = () => {
                 <icon><SearchIcon /></icon>
              </div>
              <div className="items">
-                <icon><LanguageIcon className="icon"/><p>English</p></icon>
-                <icon><DarkModeIcon className="icon"/></icon>
-                <icon><FullscreenExitIcon className="icon"/></icon>
-                <icon><NotificationsNoneIcon className="icon"/><span>1</span></icon>
-                <icon><ChatBubbleOutlineIcon className="icon"/><span>2</span></icon>
-                <icon><ListIcon className="icon"/></icon>
+                <icon><LanguageIcon className="icon-nav"/><p>English</p></icon>
+                <icon><DarkModeIcon className="icon-nav"/></icon>
+                <icon><FullscreenExitIcon className="icon-nav"/></icon>
+                <icon><NotificationsNoneIcon className="icon-nav"/><span>1</span></icon>
+                <icon><ChatBubbleOutlineIcon className="icon-nav"/><span>2</span></icon>
+                <icon><ListIcon className="icon-nav"/></icon>
                 <img src="https://images.pexels.com/photos/941693/pexels-photo-941693.jpeg?auto=compress&cs=tinysrgb&dpr=2&w=500" alt="" className="avatar" />
              </div>
         </div>
