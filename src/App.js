@@ -9,7 +9,11 @@ import {
 BrowserRouter,
 Routes,
 Route,
-} from "react-router-dom"
+} from "react-router-dom";
+import { productColumns, productRows } from "./datatablesource.js";
+import { userColumns, userRows } from "./datatablesource";
+
+
 
 function App() {
   return (
@@ -18,14 +22,14 @@ function App() {
         <Routes>
           <Route path="/">
             <Route index element={<Home />} />
-            <Route path="login" element={<Login />} />
+            <Route path="login" element={<Login/>} />
             <Route path="users">
-              <Route index element={<List />} />
+              <Route index element={<List columns={userColumns} rows={userRows} />} />
               <Route path=":usersId" element={<Single imp/>} />
               <Route path="new" element={<New inputs={userInputs} title="Add New User" />} />
             </Route>
             <Route path="products">
-              <Route index element={<List />} />
+              <Route index element={<List columns={productColumns} rows={productRows} />} />
               <Route path=":productId" element={<Single />} />
               <Route path="new" element={<New inputs={productInputs} title="Add New Product" />} />
             </Route>

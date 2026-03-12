@@ -1,11 +1,16 @@
 import "./datatable.scss";
 import { DataGrid } from "@mui/x-data-grid";
-import { userColumns, userRows } from "../../datatablesource";
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { userColumns, userRows } from "../../datatablesource";
 
-const Datatable = () => {
-  const [data, setData] = useState(userRows);
+const Datatable = ({ columns = userColumns, rows = userRows }) => {
+
+  const [data, setData] = useState(rows);
+
+  useEffect(() => {
+    setData(rows);
+  }, [rows]);
 
   const handleDelete = (id) => {
     setData(data.filter((item) => item.id !== id));
@@ -37,14 +42,14 @@ const Datatable = () => {
     <div className="datatable">
       <div className="datatableTitle">
         Add New User
-        <Link to="/users/new" className="link">
+        <Link to={`/users/new`} className="link">
           Add New
         </Link>
       </div>
       <DataGrid
         className="datagrid"
         rows={data}
-        columns={userColumns.concat(actionColumn)}
+        columns={[...columns, ...actionColumn]}
         pageSize={9}
         rowsPerPageOptions={[9]}
         checkboxSelection

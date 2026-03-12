@@ -3,13 +3,15 @@ import Sidebar from "../../comp/sidevar/sidevar"
 import Navbar from "../../comp/navbar/navbar"
 import "./list.scss"
 import Datatable from "../../comp/datatable/datatable"
-const List = () => {
+import { userColumns, userRows } from "../../datatablesource"
+
+const List = ({ columns = userColumns, rows = userRows }) => {
     return (
         <div className="list-List">
             <Sidebar />
             <div className="listContainer-List">
                 <Navbar />
-                <Datatable />
+                <Datatable columns={columns} rows={rows} />
             </div>
         </div>
     )

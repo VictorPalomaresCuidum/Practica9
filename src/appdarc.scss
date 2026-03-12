@@ -1,0 +1,17 @@
+.app.dark{
+    background-color: #333;
+    color: #fff;
+    .chart {
+        background-color: #444;
+    }
+    .datatable {
+        background-color: #444;
+        color: #fff;
+        .datatableTitle {
+            color: #fff;
+        }
+        .cellWithStatus {
+            &.active {
+                background-color: rgba(0, 128, 0, 0.2);
+                color: lightgreen;  
+}

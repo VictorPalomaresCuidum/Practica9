@@ -6,7 +6,6 @@ import List from "../../comp/table/table";
 import { userColumns, userRows } from "../../datatablesource";
 import { useState } from "react";
 
-
 const Single = () => {
   const [data, setData] = useState(userRows);
   const number = () => {
