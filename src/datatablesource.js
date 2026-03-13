@@ -244,4 +244,140 @@ export const productRows = [
     status: "active",
     price: "$1200",
   },
-]; 
+];
+
+export const orderColumns = [
+  { field: "id", headerName: "ID", width: 70 },
+  {
+    field: "customer",
+    headerName: "Customer",
+    width: 200,
+    renderCell: (params) => {
+      return (
+        <div className="cellWithImg">
+          <img className="cellImg" src={params.row.img} alt="avatar" />
+          {params.row.customer}
+        </div>
+      );
+    },
+  },
+  {
+    field: "product",
+    headerName: "Product",
+    width: 180,
+  },
+  {
+    field: "date",
+    headerName: "Date",
+    width: 130,
+  },
+  {
+    field: "amount",
+    headerName: "Amount",
+    width: 100,
+  },
+  {
+    field: "method",
+    headerName: "Method",
+    width: 130,
+  },
+  {
+    field: "status",
+    headerName: "Status",
+    width: 130,
+    renderCell: (params) => {
+      return (
+        <div
+          className={`cellWithStatus ${params.row.status
+            .replace(/\s+/g, "-")
+            .toLowerCase()}`}
+        >
+          {params.row.status}
+        </div>
+      );
+    },
+  },
+];
+
+export const orderRows = [
+  {
+    id: 1,
+    customer: "Snow",
+    img: "https://randomuser.me/api/portraits/women/1.jpg",
+    product: "MacBook Pro",
+    date: "1 March 2024",
+    amount: "$1200",
+    method: "Cash",
+    status: "pedido",
+  },
+  {
+    id: 2,
+    customer: "Jamie Lannister",
+    img: "https://randomuser.me/api/portraits/men/2.jpg",
+    product: "iPhone 14",
+    date: "2 March 2024",
+    amount: "$999",
+    method: "Online",
+    status: "en reparto",
+  },
+  {
+    id: 3,
+    customer: "Lannister",
+    img: "https://randomuser.me/api/portraits/men/3.jpg",
+    product: "iPad Air",
+    date: "3 March 2024",
+    amount: "$749",
+    method: "Cash",
+    status: "entregado",
+  },
+  {
+    id: 4,
+    customer: "Stark",
+    img: "https://randomuser.me/api/portraits/women/4.jpg",
+    product: "Apple Watch",
+    date: "4 March 2024",
+    amount: "$399",
+    method: "Online",
+    status: "pedido",
+  },
+  {
+    id: 5,
+    customer: "Targaryen",
+    img: "https://randomuser.me/api/portraits/women/5.jpg",
+    product: "AirPods Pro",
+    date: "5 March 2024",
+    amount: "$249",
+    method: "Cash",
+    status: "en reparto",
+  },
+  {
+    id: 6,
+    customer: "Melisandre",
+    img: "https://randomuser.me/api/portraits/women/6.jpg",
+    product: "Magic Mouse",
+    date: "6 March 2024",
+    amount: "$99",
+    method: "Online",
+    status: "pedido",
+  },
+  {
+    id: 7,
+    customer: "Clifford",
+    img: "https://randomuser.me/api/portraits/men/7.jpg",
+    product: "Surface Pro",
+    date: "7 March 2024",
+    amount: "$1100",
+    method: "Online",
+    status: "entregado",
+  },
+  {
+    id: 8,
+    customer: "Frances",
+    img: "https://randomuser.me/api/portraits/women/8.jpg",
+    product: "Google Pixel",
+    date: "8 March 2024",
+    amount: "$799",
+    method: "Cash",
+    status: "pedido",
+  },
+];

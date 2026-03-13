@@ -1,8 +1,9 @@
 .list-List {
     display: flex;
     width: 100%;
-    
+    min-height: 100vh;
 }
 .listContainer-List {
-        flex: 6;
-    }
+    flex: 6;
+    overflow: auto;
+}

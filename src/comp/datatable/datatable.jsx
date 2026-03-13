@@ -3,6 +3,11 @@ import { DataGrid } from "@mui/x-data-grid";
 import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { userColumns, userRows } from "../../datatablesource";
+const number = () => {
+    const path = window.location.pathname.split("/");
+    console.log(path);
+    return path[path.length - 1];
+  };
 
 const Datatable = ({ columns = userColumns, rows = userRows }) => {
 
@@ -24,7 +29,7 @@ const Datatable = ({ columns = userColumns, rows = userRows }) => {
       renderCell: (params) => {
         return (
           <div className="cellAction">
-            <Link to={`/users/${params.row.id}`} style={{ textDecoration: "none" }}>
+            <Link to={`/${number()}/${params.row.id}`} style={{ textDecoration: "none" }}>
               <div className="viewButton">View</div>
             </Link>
             <div
@@ -42,7 +47,7 @@ const Datatable = ({ columns = userColumns, rows = userRows }) => {
     <div className="datatable">
       <div className="datatableTitle">
         Add New User
-        <Link to={`/users/new`} className="link">
+        <Link to={`/${number()}/new`} className="link">
           Add New
         </Link>
       </div>

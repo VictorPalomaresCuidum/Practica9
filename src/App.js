@@ -3,6 +3,8 @@ import Login from "./Pages/login/Login.jsx"
 import List from "./Pages/list/List.jsx"
 import Single from "./Pages/single/Single.jsx"
 import New from "./Pages/new/New.jsx"
+import Orders from "./Pages/orders/Orders.jsx"
+import Delivery from "./Pages/delivery/Delivery.jsx"
 import { userInputs, productInputs } from "./formSource";
 
 import {
@@ -32,6 +34,12 @@ function App() {
               <Route index element={<List columns={productColumns} rows={productRows} />} />
               <Route path=":productId" element={<Single />} />
               <Route path="new" element={<New inputs={productInputs} title="Add New Product" />} />
+            </Route>
+            <Route path="orders">
+              <Route index element={<Orders />} />
+            </Route>
+            <Route path="delivery">
+              <Route index element={<Delivery />} />
             </Route>
           </Route>
 
