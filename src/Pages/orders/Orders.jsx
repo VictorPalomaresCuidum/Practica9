@@ -7,16 +7,35 @@ import { OrdersContext } from "../../context/ordersContext";
 import "./orders.scss";
 
 const DEFAULT_ORDER_STATUS = "pedido";
+const NEXT_STATUS = {
+  pedido: "en reparto",
+  "en reparto": "entregado",
+};
+
+const NEXT_STATUS_LABEL = {
+  pedido: "Cambiar a en reparto",
+  "en reparto": "Cambiar a entregado",
+};
+
+const statusClassName = (status) => status.replace(/\s+/g, "-").toLowerCase();
 
 const Orders = () => {
   const { orders, dispatch } = useContext(OrdersContext);
   const [showModal, setShowModal] = useState(false);
+  const [selectedOrderId, setSelectedOrderId] = useState(null);
 
   // Modal form state
   const [selectedUser, setSelectedUser] = useState("");
   const [selectedProduct, setSelectedProduct] = useState("");
   const [cart, setCart] = useState([]);
   const [method, setMethod] = useState("Cash");
+
+  const selectedOrder = orders.find((order) => order.id === selectedOrderId) || null;
+  const selectedCustomer = selectedOrder
+    ? userRows.find(
+        (user) => user.id === selectedOrder.customerId || user.username === selectedOrder.customer
+      )
+    : null;
 
   const handleAddProduct = () => {
     if (!selectedProduct) return;
@@ -64,6 +83,7 @@ const Orders = () => {
     if (!user || cart.length === 0) return;
     const newOrder = {
       id: orders.length ? Math.max(...orders.map((order) => order.id)) + 1 : 1,
+      customerId: user.id,
       customer: user.username,
       img: user.img,
       product: cart.map((c) => `${c.product.name} x${c.quantity}`).join(", "),
@@ -84,19 +104,28 @@ const Orders = () => {
     dispatch({ type: "DELETE_ORDER", payload: id });
   };
 
+  const handleCancelOrder = (id) => {
+    handleDelete(id);
+    setSelectedOrderId(null);
+  };
+
+  const handleStatusChange = (id, status) => {
+    dispatch({
+      type: "UPDATE_ORDER_STATUS",
+      payload: { id, status },
+    });
+  };
+
   const actionColumn = [
     {
       field: "action",
       headerName: "Action",
-      width: 100,
+      width: 120,
       renderCell: (params) => (
         <div className="cellAction">
-          <div
-            className="deleteButton"
-            onClick={() => handleDelete(params.row.id)}
-          >
-            Delete
-          </div>
+          <button className="viewButton" onClick={() => setSelectedOrderId(params.row.id)}>
+            View
+          </button>
         </div>
       ),
     },
@@ -214,6 +243,95 @@ const Orders = () => {
                 >
                   Add Order
                 </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {selectedOrder && (
+          <div className="modal-overlay" onClick={() => setSelectedOrderId(null)}>
+            <div className="modal-box details-modal" onClick={(e) => e.stopPropagation()}>
+              <div className="modal-header">
+                <h2>Order details</h2>
+                <button className="close-btn" onClick={() => setSelectedOrderId(null)}>
+                  ✕
+                </button>
+              </div>
+
+              <div className="modal-body details-body">
+                <div className="details-grid">
+                  <div className="details-card">
+                    <div className="details-card-title">Datos del cliente</div>
+                    <div className="customer-summary">
+                      <img src={selectedOrder.img} alt={selectedOrder.customer} />
+                      <div>
+                        <h3>{selectedOrder.customer}</h3>
+                        <p>{selectedCustomer?.email || "Sin email"}</p>
+                      </div>
+                    </div>
+                    <div className="detail-row">
+                      <span>Teléfono</span>
+                      <strong>{selectedCustomer?.phone || "No disponible"}</strong>
+                    </div>
+                    <div className="detail-row">
+                      <span>Dirección</span>
+                      <strong>{selectedCustomer?.address || "No disponible"}</strong>
+                    </div>
+                    <div className="detail-row">
+                      <span>País</span>
+                      <strong>{selectedCustomer?.country || "No disponible"}</strong>
+                    </div>
+                  </div>
+
+                  <div className="details-card">
+                    <div className="details-card-title">Datos de la compra</div>
+                    <div className="detail-row">
+                      <span>Productos</span>
+                      <strong>{selectedOrder.product}</strong>
+                    </div>
+                    <div className="detail-row">
+                      <span>Fecha</span>
+                      <strong>{selectedOrder.date}</strong>
+                    </div>
+                    <div className="detail-row">
+                      <span>Pago</span>
+                      <strong>{selectedOrder.method}</strong>
+                    </div>
+                    <div className="detail-row">
+                      <span>Total</span>
+                      <strong>{selectedOrder.amount}</strong>
+                    </div>
+                    <div className="detail-row">
+                      <span>Estado</span>
+                      <strong className={`detail-status ${statusClassName(selectedOrder.status)}`}>
+                        {selectedOrder.status}
+                      </strong>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div className="modal-footer details-footer">
+                <button
+                  className="cancel-btn"
+                  onClick={() => handleCancelOrder(selectedOrder.id)}
+                >
+                  Cancelar pedido
+                </button>
+                <div className="details-actions">
+                  {NEXT_STATUS[selectedOrder.status] ? (
+                    <button
+                      className="submit-btn"
+                      onClick={() =>
+                        handleStatusChange(selectedOrder.id, NEXT_STATUS[selectedOrder.status])
+                      }
+                    >
+                      {NEXT_STATUS_LABEL[selectedOrder.status]}
+                    </button>
+                  ) : (
+                    <div className="completed-status">Pedido entregado</div>
+                  )}
+                </div>
               </div>
             </div>
           </div>
