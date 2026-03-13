@@ -1,10 +1,11 @@
-import Home from "./Pages/home/Home.jsx"
+import Home from "./Pages/home"
 import Login from "./Pages/login/Login.jsx"
 import List from "./Pages/list/List.jsx"
 import Single from "./Pages/single/Single.jsx"
 import New from "./Pages/new/New.jsx"
 import Orders from "./Pages/orders/Orders.jsx"
 import Delivery from "./Pages/delivery/Delivery.jsx"
+import Stats from "./Pages/stats/Stats.jsx"
 import { userInputs, productInputs } from "./formSource";
 
 import {
@@ -40,6 +41,9 @@ function App() {
             </Route>
             <Route path="delivery">
               <Route index element={<Delivery />} />
+            </Route>
+            <Route path="stats">
+              <Route index element={<Stats />} />
             </Route>
           </Route>
 
