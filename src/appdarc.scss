@@ -1,17 +1,289 @@
-.app.dark{
-    background-color: #333;
-    color: #fff;
-    .chart {
-        background-color: #444;
+.app.dark {
+    background-color: #111827;
+    color: #e5e7eb;
+
+    h1,
+    h2,
+    h3,
+    h4,
+    strong {
+        color: #f9fafb;
     }
-    .datatable {
-        background-color: #444;
-        color: #fff;
-        .datatableTitle {
-            color: #fff;
+
+    p,
+    span,
+    small,
+    label,
+    li,
+    td,
+    th {
+        color: #d1d5db;
+    }
+
+    .navbar {
+        border-bottom: 0.5px solid #374151;
+        color: #d1d5db;
+
+        .search {
+            border-color: #4b5563;
+
+            input {
+                color: #e5e7eb;
+
+                &::placeholder {
+                    color: #9ca3af;
+                }
+            }
         }
-        .cellWithStatus {
-            &.active {
-                background-color: rgba(0, 128, 0, 0.2);
-                color: lightgreen;  
+
+        .icon {
+            color: #d1d5db;
+        }
+    }
+
+    .sidebar {
+        background-color: #111827;
+        border-right: 0.5px solid #374151;
+
+        .logo-S {
+            color: #a78bfa;
+        }
+
+        .center {
+            .title {
+                color: #9ca3af;
+            }
+
+            ul li {
+                span {
+                    color: #e5e7eb;
+                }
+            }
+        }
+
+        hr {
+            border-color: #374151;
+        }
+
+        .center ul li:hover {
+            background-color: #1f2937;
+        }
+    }
+
+    .chart,
+    .datatable,
+    .featured,
+    .orders-datatable,
+    .orders-datatable .datagrid,
+    .delivery-column,
+    .stats-panel,
+    .stats-content,
+    .notification-item,
+    .notifications-content,
+    .health-card,
+    .system-health-content,
+    .logs-table,
+    .logs-content,
+    .settings-card,
+    .settings-content,
+    .modal-box,
+    .details-card,
+    .delivery-card,
+    .customer-item {
+        background-color: #1f2937;
+        color: #e5e7eb;
+        border-color: #374151;
+    }
+
+    .listContainer-List,
+    .orders-container,
+    .profile-container,
+    .logout-container,
+    .notifications-container,
+    .system-health-container,
+    .logs-container,
+    .settings-container,
+    .stats-container,
+    .delivery-container {
+        background-color: #111827;
+    }
+
+    .datatableTitle,
+    .orders-title,
+    .delivery-title,
+    .stats-header h1,
+    .notifications-content h1,
+    .system-health-content h1,
+    .logs-content h1,
+    .settings-content h1 {
+        color: #f3f4f6;
+    }
+
+    .datatableTitle .link,
+    .orders-title .add-btn {
+        color: #86efac;
+        border-color: #86efac;
+    }
+
+    .notification-item .badge {
+        background: rgba(167, 139, 250, 0.18);
+        color: #ddd6fe;
+        border: 1px solid rgba(167, 139, 250, 0.35);
+    }
+
+    .stats-header p,
+    .customer-info span,
+    .empty-stats,
+    .empty-column,
+    .detail-row span,
+    .logs-row span,
+    .notification-item small,
+    .health-card span,
+    .setting-row span,
+    .card-details p {
+        color: #cbd5e1;
+    }
+
+    .logs-head {
+        background: #111827;
+        color: #d1d5db;
+    }
+
+    .logs-row {
+        border-top: 1px solid #374151;
+    }
+
+    .settings-card,
+    .notification-item,
+    .health-card,
+    .profile-card,
+    .logout-card,
+    .delivery-card,
+    .details-card,
+    .cart,
+    .customer-item,
+    .logs-table,
+    .stats-panel,
+    .datatable,
+    .orders-datatable,
+    .modal-box {
+        border-color: #374151;
+    }
+
+    input,
+    select,
+    textarea {
+        color: #e5e7eb;
+        background-color: #111827;
+        border-color: #4b5563;
+    }
+
+    .MuiDataGrid-root,
+    .MuiDataGrid-columnHeaders,
+    .MuiDataGrid-cell,
+    .MuiDataGrid-footerContainer {
+        color: #e5e7eb;
+        border-color: #374151;
+    }
+
+    .MuiDataGrid-root {
+        background-color: #1f2937;
+    }
+
+    .MuiDataGrid-columnHeaders,
+    .MuiDataGrid-footerContainer,
+    .MuiDataGrid-virtualScroller,
+    .MuiDataGrid-main,
+    .MuiDataGrid-withBorderColor {
+        background-color: #111827;
+    }
+
+    .MuiDataGrid-columnHeaderTitle,
+    .MuiDataGrid-cellContent {
+        color: #e5e7eb;
+    }
+
+    .MuiDataGrid-row:hover {
+        background-color: #1f2937 !important;
+    }
+
+    .MuiTablePagination-root,
+    .MuiCheckbox-root,
+    .MuiSvgIcon-root {
+        color: #d1d5db;
+    }
+
+    .meta-row,
+    .setting-row,
+    .detail-row,
+    .logs-row,
+    .cart-item {
+        border-color: #374151;
+    }
+
+    .qty-controls button,
+    .close-btn {
+        background-color: #111827;
+        color: #d1d5db;
+        border-color: #4b5563;
+    }
+
+    .profile-info p,
+    .logout-card p,
+    .meta-row span,
+    .logs-row,
+    .health-card span,
+    .notification-item p {
+        color: #cbd5e1;
+    }
+
+    .go-login-btn,
+    .save-btn,
+    .submit-btn,
+    .add-btn,
+    .add-product-btn,
+    .progress-btn {
+        color: #fff;
+    }
+
+    .cellWithStatus.active,
+    .status-badge.entregado,
+    .done-label {
+        color: #86efac !important;
+        background-color: rgba(22, 163, 74, 0.22) !important;
+        border-color: rgba(134, 239, 172, 0.35) !important;
+    }
+
+    .cellWithStatus.pending,
+    .cellWithStatus.pedido,
+    .status-badge.pedido {
+        color: #fde68a !important;
+        background-color: rgba(234, 179, 8, 0.26) !important;
+        border-color: rgba(253, 230, 138, 0.35) !important;
+    }
+
+    .cellWithStatus.passive,
+    .status-badge.en-reparto,
+    .cellWithStatus.en-reparto {
+        color: #93c5fd !important;
+        background-color: rgba(37, 99, 235, 0.24) !important;
+        border-color: rgba(147, 197, 253, 0.35) !important;
+    }
+
+    .viewButton {
+        color: #bfdbfe !important;
+        background: rgba(29, 78, 216, 0.22) !important;
+        border-color: rgba(147, 197, 253, 0.4) !important;
+    }
+
+    .deleteButton,
+    .cancel-btn {
+        color: #fecaca !important;
+        background: rgba(185, 28, 28, 0.22) !important;
+        border-color: rgba(252, 165, 165, 0.38) !important;
+    }
+
+    .modal-overlay {
+        background: rgba(0, 0, 0, 0.6);
+    }
 }

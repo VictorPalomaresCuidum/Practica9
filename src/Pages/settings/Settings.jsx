@@ -1,9 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import Sidebar from "../../comp/sidevar/sidevar";
 import Navbar from "../../comp/navbar/navbar";
+import { DarkModeContext } from "../../context/darkModeContext";
 import "./settings.scss";
 
 const Settings = () => {
+  const { darkMode, dispatch } = useContext(DarkModeContext);
   const [emailNotifications, setEmailNotifications] = useState(true);
   const [autoAssignDelivery, setAutoAssignDelivery] = useState(false);
   const [dailyReport, setDailyReport] = useState(true);
@@ -38,6 +40,14 @@ const Settings = () => {
                 type="checkbox"
                 checked={dailyReport}
                 onChange={() => setDailyReport(!dailyReport)}
+              />
+            </div>
+            <div className="setting-row">
+              <span>Modo oscuro</span>
+              <input
+                type="checkbox"
+                checked={darkMode}
+                onChange={() => dispatch({ type: "TOGGLE" })}
               />
             </div>
             <button className="save-btn">Guardar cambios</button>

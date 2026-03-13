@@ -1,0 +1,99 @@
+.profile-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.profile-container {
+  flex: 6;
+}
+
+.profile-content {
+  padding: 20px;
+
+  h1 {
+    margin: 0 0 18px;
+    color: #444;
+  }
+}
+
+.profile-card {
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  background: white;
+  border: 1px solid #ece8ff;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 760px;
+
+  img {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+}
+
+.profile-info {
+  h2 {
+    margin: 0 0 6px;
+    color: #333;
+  }
+
+  p {
+    margin: 0 0 14px;
+    color: #777;
+  }
+}
+
+.meta-row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 1px solid #f1effc;
+  padding: 10px 0;
+  gap: 24px;
+
+  span {
+    color: #777;
+  }
+
+  strong {
+    color: #333;
+  }
+}
+
+.app.dark {
+  .profile-content {
+    h1 {
+      color: #f3f4f6;
+    }
+  }
+
+  .profile-card {
+    background: #1f2937;
+    border-color: #374151;
+  }
+
+  .profile-info {
+    h2 {
+      color: #f9fafb;
+    }
+
+    p {
+      color: #cbd5e1;
+    }
+  }
+
+  .meta-row {
+    border-top-color: #374151;
+
+    span {
+      color: #cbd5e1;
+    }
+
+    strong {
+      color: #f3f4f6;
+    }
+  }
+}

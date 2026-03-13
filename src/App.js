@@ -1,3 +1,4 @@
+import { useContext } from "react";
 import Home from "./Pages/home"
 import Login from "./Pages/login/Login.jsx"
 import List from "./Pages/list/List.jsx"
@@ -10,6 +11,8 @@ import Notifications from "./Pages/notifications/Notifications.jsx"
 import SystemHealth from "./Pages/system-health/SystemHealth.jsx"
 import Logs from "./Pages/logs/Logs.jsx"
 import Settings from "./Pages/settings/Settings.jsx"
+import Profile from "./Pages/profile/Profile.jsx"
+import Logout from "./Pages/logout/Logout.jsx"
 import { userInputs, productInputs } from "./formSource";
 
 import {
@@ -17,14 +20,18 @@ BrowserRouter,
 Routes,
 Route,
 } from "react-router-dom";
+import { DarkModeContext } from "./context/darkModeContext";
+import "./appdarc.scss";
 import { productColumns, productRows } from "./datatablesource.js";
 import { userColumns, userRows } from "./datatablesource";
 
 
 
 function App() {
+  const { darkMode } = useContext(DarkModeContext);
+
   return (
-    <div className="App">
+    <div className={darkMode ? "app dark" : "app"}>
       <BrowserRouter>
         <Routes>
           <Route path="/">
@@ -60,6 +67,12 @@ function App() {
             </Route>
             <Route path="settings">
               <Route index element={<Settings />} />
+            </Route>
+            <Route path="profile">
+              <Route index element={<Profile />} />
+            </Route>
+            <Route path="logout">
+              <Route index element={<Logout />} />
             </Route>
           </Route>
 

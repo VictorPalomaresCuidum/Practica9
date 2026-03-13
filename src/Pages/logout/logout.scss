@@ -1,0 +1,64 @@
+.logout-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.logout-container {
+  flex: 6;
+}
+
+.logout-content {
+  padding: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.logout-card {
+  margin-top: 30px;
+  background: white;
+  border: 1px solid #ece8ff;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: center;
+  min-width: 320px;
+
+  h1 {
+    margin: 0 0 10px;
+    color: #444;
+  }
+
+  p {
+    margin: 0 0 16px;
+    color: #777;
+  }
+}
+
+.go-login-btn {
+  display: inline-flex;
+  text-decoration: none;
+  background: #7451f8;
+  color: white;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-weight: 700;
+
+  &:hover {
+    background: #6439ff;
+  }
+}
+
+.app.dark {
+  .logout-card {
+    background: #1f2937;
+    border-color: #374151;
+
+    h1 {
+      color: #f9fafb;
+    }
+
+    p {
+      color: #cbd5e1;
+    }
+  }
+}
