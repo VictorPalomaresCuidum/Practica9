@@ -6,6 +6,10 @@ import New from "./Pages/new/New.jsx"
 import Orders from "./Pages/orders/Orders.jsx"
 import Delivery from "./Pages/delivery/Delivery.jsx"
 import Stats from "./Pages/stats/Stats.jsx"
+import Notifications from "./Pages/notifications/Notifications.jsx"
+import SystemHealth from "./Pages/system-health/SystemHealth.jsx"
+import Logs from "./Pages/logs/Logs.jsx"
+import Settings from "./Pages/settings/Settings.jsx"
 import { userInputs, productInputs } from "./formSource";
 
 import {
@@ -44,6 +48,18 @@ function App() {
             </Route>
             <Route path="stats">
               <Route index element={<Stats />} />
+            </Route>
+            <Route path="notifications">
+              <Route index element={<Notifications />} />
+            </Route>
+            <Route path="system-health">
+              <Route index element={<SystemHealth />} />
+            </Route>
+            <Route path="logs">
+              <Route index element={<Logs />} />
+            </Route>
+            <Route path="settings">
+              <Route index element={<Settings />} />
             </Route>
           </Route>
 

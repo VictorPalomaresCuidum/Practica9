@@ -1,0 +1,64 @@
+.logs-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.logs-container {
+  flex: 6;
+}
+
+.logs-content {
+  padding: 20px;
+
+  h1 {
+    margin: 0 0 18px;
+    color: #444;
+  }
+}
+
+.logs-table {
+  background: white;
+  border: 1px solid #ece8ff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.logs-head,
+.logs-row {
+  display: grid;
+  grid-template-columns: 1fr 0.7fr 2fr 1fr;
+  gap: 10px;
+  padding: 12px 14px;
+  align-items: center;
+}
+
+.logs-head {
+  background: #f7f6ff;
+  font-size: 12px;
+  font-weight: 700;
+  color: #666;
+  text-transform: uppercase;
+}
+
+.logs-row {
+  border-top: 1px solid #f0eefc;
+  font-size: 14px;
+  color: #444;
+
+  .level {
+    font-weight: 700;
+
+    &.info {
+      color: #2563eb;
+    }
+
+    &.warn {
+      color: goldenrod;
+    }
+
+    &.error {
+      color: crimson;
+    }
+  }
+}

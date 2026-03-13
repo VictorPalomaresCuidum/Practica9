@@ -1,0 +1,64 @@
+.settings-page {
+  display: flex;
+  width: 100%;
+  min-height: 100vh;
+}
+
+.settings-container {
+  flex: 6;
+}
+
+.settings-content {
+  padding: 20px;
+
+  h1 {
+    margin: 0 0 18px;
+    color: #444;
+  }
+}
+
+.settings-card {
+  background: white;
+  border: 1px solid #ece8ff;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 620px;
+}
+
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 0;
+  border-bottom: 1px solid #f0eefc;
+
+  &:last-of-type {
+    border-bottom: none;
+  }
+
+  span {
+    color: #444;
+    font-weight: 500;
+  }
+
+  input {
+    width: 18px;
+    height: 18px;
+    accent-color: #7451f8;
+  }
+}
+
+.save-btn {
+  margin-top: 16px;
+  border: none;
+  border-radius: 8px;
+  background: #7451f8;
+  color: white;
+  font-weight: 700;
+  padding: 10px 16px;
+  cursor: pointer;
+
+  &:hover {
+    background: #6439ff;
+  }
+}
